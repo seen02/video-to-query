@@ -198,7 +198,7 @@ pytest -q
 
 ## License & Attribution
 
-이 저장소의 코드는 포트폴리오 열람용으로 공개하며, 별도의 이용 허락(라이선스)을 부여하지 않습니다.
+이 저장소는 포트폴리오 열람용으로 공개합니다. 코드를 복사·수정·재배포하려면 작성자의 허락이 필요합니다.
 
 - 평가 영상은 Wikimedia Commons의 퍼블릭 도메인, CC BY 3.0/4.0, CC BY-SA 3.0/4.0 영상이며 각 원저작자의 라이선스를 따릅니다. 파일별 출처와 라이선스는 [data/eval_videos/sources.json](data/eval_videos/sources.json)에 있습니다.
 - 체크리스트 판정 모델 [Laya](https://huggingface.co/convaiinnovations/laya)는 해당 모델의 라이선스를 따릅니다.
