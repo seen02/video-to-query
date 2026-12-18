@@ -414,30 +414,56 @@ function renderChecklist(cl) {
       <strong>${acc ? "사고 장면 있음" : "사고 장면 없음 (정상 주행)"}</strong>
       <span>사고 확률 ${fmt(cl.has_accident_scene_prob)} · 기준 ${fmt(threshold)}${cl.explicit_normal_guard ? " · VLM이 6번 줄에서 정상 주행을 명시해 무사고로 확정" : ""}</span>
     </div>
-    <table class="cl"><thead><tr><th>항목</th><th>판정</th><th>신뢰도</th></tr></thead><tbody>`;
+    <div class="cl-hint">
+      <span>각 항목을 누르면 <b>다른 선택지들의 확률</b>까지 펼쳐서 볼 수 있습니다.</span>
+      <button type="button" class="cl-toggle-all" aria-expanded="false">모두 펼치기</button>
+    </div>
+    <table class="cl"><thead><tr><th>항목</th><th>판정</th><th>신뢰도</th><th class="chev-col"><span class="sr-only">선택지 확률</span></th></tr></thead><tbody>`;
   ITEM_ORDER.forEach((key) => {
     const it = items[key];
     if (!it) return;
     const [label, kind] = ITEM_LABELS[key];
     const conf = it.confidence ?? 0;
     const low = it.choice && conf < threshold;
-    html += `<tr class="row" data-key="${key}">
+    const probs = Object.entries(it.probabilities || {}).sort((a, b) => b[1] - a[1]);
+    const expandable = probs.length > 0;
+    html += `<tr class="row${expandable ? " expandable" : ""}" data-key="${key}"${expandable ? ` tabindex="0" aria-expanded="false" title="눌러서 선택지별 확률 보기"` : ""}>
         <td class="item">${label}<small>${kind}</small></td>
         <td class="answer">${esc(choiceLabel(it.choice))}${low ? `<span class="lowconf">신뢰도 낮음</span>` : ""}<small>${esc(it.choice || "-")}</small></td>
         <td><div class="confbar"><div class="track"><div class="fill ${low ? "low" : ""}" style="width:${conf * 100}%"></div></div><span>${fmt(conf)}</span></div></td>
+        <td class="chev-col">${expandable ? `<span class="chev" aria-hidden="true">선택지 ${probs.length}개 <i>▾</i></span>` : ""}</td>
       </tr>`;
-    const probs = Object.entries(it.probabilities || {}).sort((a, b) => b[1] - a[1]);
-    if (probs.length) {
-      html += `<tr class="probs hidden" data-probs="${key}"><td colspan="3">` + probs.map(([c, p]) => `
+    if (expandable) {
+      html += `<tr class="probs hidden" data-probs="${key}"><td colspan="4">` + probs.map(([c, p]) => `
           <div class="prob ${c === it.choice ? "picked" : ""}"><span>${esc(choiceLabel(c))}</span><div class="track"><div class="fill" style="width:${p * 100}%"></div></div><span class="pv">${fmt(p)}</span></div>`).join("") + `</td></tr>`;
     }
   });
-  html += `</tbody></table><p class="note">행을 누르면 선택지별 확률을 볼 수 있습니다 · 판정 ${fmt(cl.elapsed_sec, 1)}초</p>`;
-  $("#checklist").innerHTML = html;
-  $("#checklist").querySelectorAll("tr.row").forEach((row) => row.addEventListener("click", () => {
-    const p = $(`#checklist tr[data-probs="${row.dataset.key}"]`);
-    if (p) p.classList.toggle("hidden");
-  }));
+  html += `</tbody></table><p class="note">판정 ${fmt(cl.elapsed_sec, 1)}초</p>`;
+  const box = $("#checklist");
+  box.innerHTML = html;
+  const rows = [...box.querySelectorAll("tr.row.expandable")];
+  const allBtn = box.querySelector(".cl-toggle-all");
+  const setOpen = (row, open) => {
+    box.querySelector(`tr[data-probs="${row.dataset.key}"]`).classList.toggle("hidden", !open);
+    row.classList.toggle("open", open);
+    row.setAttribute("aria-expanded", String(open));
+  };
+  const syncAllBtn = () => {
+    const allOpen = rows.length > 0 && rows.every((r) => r.classList.contains("open"));
+    allBtn.textContent = allOpen ? "모두 접기" : "모두 펼치기";
+    allBtn.setAttribute("aria-expanded", String(allOpen));
+  };
+  rows.forEach((row) => {
+    const toggle = () => { setOpen(row, !row.classList.contains("open")); syncAllBtn(); };
+    row.addEventListener("click", toggle);
+    row.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
+  });
+  allBtn.classList.toggle("hidden", rows.length === 0);
+  allBtn.addEventListener("click", () => {
+    const open = allBtn.getAttribute("aria-expanded") !== "true";
+    rows.forEach((r) => setOpen(r, open));
+    syncAllBtn();
+  });
 }
 
 function renderQuery(q, info) {
