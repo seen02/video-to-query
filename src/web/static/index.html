@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>video-to-query · 교통사고 영상 분석</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">V2Q</span>
+    <div>
+      <h1>교통사고 영상 분석</h1>
+      <p>영상 → VLM 입력 이미지 → VLM 상황 설명 → Laya 체크리스트 판정</p>
+    </div>
+  </div>
+  <div class="status" id="status">
+    <span class="chip" id="chip-vlm">VLM 확인 중</span>
+    <span class="chip" id="chip-laya">Laya 확인 중</span>
+    <span class="chip" id="chip-db">DB 확인 중</span>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="panel input-panel">
+    <h2>분석할 영상</h2>
+    <form id="form">
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab active" data-src="upload">파일 업로드</button>
+        <button type="button" class="tab" data-src="sample">평가 영상 선택</button>
+      </div>
+
+      <div class="src-pane" data-pane="upload">
+        <label class="drop" id="drop">
+          <input type="file" id="file" accept="video/*,.mpg,.mpeg,.mkv">
+          <span id="drop-text">영상 파일을 끌어다 놓거나 클릭해서 선택</span>
+        </label>
+      </div>
+      <div class="src-pane hidden" data-pane="sample">
+        <select id="sample"></select>
+      </div>
+
+      <label class="field">
+        <span>샘플링 전략</span>
+        <select id="mode">
+          <option value="storyboard" selected>storyboard (기본 · 이미지 2장)</option>
+          <option value="forensic">forensic (프레임 5장)</option>
+          <option value="whole">whole (균등 3프레임)</option>
+          <option value="chunked">chunked (구간 분할)</option>
+        </select>
+      </label>
+
+      <fieldset class="vlm-select">
+        <legend>VLM 모델</legend>
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab active" data-vlm-kind="onprem">온프레미스</button>
+          <button type="button" class="tab" data-vlm-kind="api">API</button>
+        </div>
+
+        <div class="vlm-pane" data-vlm-pane="onprem">
+          <label class="field">
+            <span>모델</span>
+            <select id="vlm-onprem-model"></select>
+          </label>
+          <label class="field hidden" id="vlm-onprem-custom-wrap">
+            <span>모델 태그 직접 입력</span>
+            <input type="text" id="vlm-onprem-custom" placeholder="예: qwen2.5vl:7b">
+          </label>
+          <p class="hint" id="vlm-onprem-hint"></p>
+        </div>
+
+        <div class="vlm-pane hidden" data-vlm-pane="api">
+          <label class="field">
+            <span>제공자</span>
+            <select id="vlm-api-provider"></select>
+          </label>
+          <label class="field">
+            <span>모델</span>
+            <select id="vlm-api-model"></select>
+          </label>
+          <label class="field hidden" id="vlm-api-custom-wrap">
+            <span>모델 ID 직접 입력</span>
+            <input type="text" id="vlm-api-custom" placeholder="예: gemini-4-neon">
+          </label>
+          <label class="field">
+            <span>API 키 <small>(비우면 서버 환경변수 사용)</small></span>
+            <input type="password" id="vlm-api-key" autocomplete="off" placeholder="서버 설정값 사용">
+          </label>
+          <p class="hint warn">영상 프레임이 외부 API로 전송됩니다.</p>
+        </div>
+
+        <p class="vlm-summary" id="vlm-summary"></p>
+      </fieldset>
+
+      <details class="advanced">
+        <summary>고급 옵션</summary>
+        <label class="field">
+          <span>사고 시점 직접 지정 (초, 선택)</span>
+          <input type="number" id="event_sec" step="0.1" min="0" placeholder="비우면 자동 탐지">
+        </label>
+        <label class="field">
+          <span>VLM 설명 직접 입력 (선택 · 입력 시 VLM 생략)</span>
+          <textarea id="description" rows="5" placeholder="1) Lighting: ...&#10;2) Road &amp; Weather: ..."></textarea>
+        </label>
+      </details>
+
+      <button type="submit" class="primary" id="submit">분석 시작</button>
+      <p class="form-error" id="form-error"></p>
+    </form>
+  </aside>
+
+  <section class="flow" id="flow">
+    <div class="empty" id="empty">
+      <p>왼쪽에서 영상을 선택하고 <b>분석 시작</b>을 누르면<br>단계별 결과가 여기에 순서대로 표시됩니다.</p>
+    </div>
+
+    <article class="step hidden" id="step-video">
+      <header><span class="num">1</span><h3>영상</h3><span class="badge" data-badge="video"></span></header>
+      <div class="step-body video-body">
+        <video id="video" controls muted playsinline></video>
+        <dl class="meta" id="video-meta"></dl>
+      </div>
+    </article>
+
+    <article class="step hidden" id="step-images">
+      <header><span class="num">2</span><h3>VLM 입력 이미지</h3><span class="badge" data-badge="caption"></span></header>
+      <div class="step-body"><div class="images" id="images"></div></div>
+    </article>
+
+    <article class="step hidden" id="step-caption">
+      <header><span class="num">3</span><h3>VLM 상황 설명</h3><span class="badge" data-badge="caption2"></span></header>
+      <div class="step-body" id="caption"></div>
+    </article>
+
+    <article class="step hidden" id="step-checklist">
+      <header><span class="num">4</span><h3>Laya 체크리스트 판정</h3><span class="badge" data-badge="checklist"></span></header>
+      <div class="step-body" id="checklist"></div>
+    </article>
+
+    <details class="step extra hidden" id="step-query">
+      <summary><span class="num sub">+</span><h3>참고: 과실비율 DB 조회</h3><span class="badge" data-badge="query"></span></summary>
+      <div class="step-body" id="query"></div>
+    </details>
+
+    <p class="footer-links hidden" id="links"></p>
+  </section>
+</main>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+[
+  {
+    "name": "09_고속도로_다중추돌_정체 (Public Domain, 30.1s)",
+    "video_path": "data/eval_videos/09_highway_multi_rearend.webm",
+    "split": "holdout",
+    "review_status": "draft",
+    "review_note": "맑은 주간 고속도로 24초경 좌측 차로 다중 추돌 정체. 자차 진행방향(straight vs lane_change) 확인 권장",
+    "ground_truth": {
+      "time_of_day": "day",
+      "weather_road": "clear",
+      "road_category": "highway_rural",
+      "party_relation": "car_to_car",
+      "accident_location": "straight_general",
+      "ego_maneuver": ["straight", "lane_change"],
+      "violation_category": "rear_end_safe_distance"
+    }
+  },
+  {
+    "name": "10_시내_도로변_승합차_후미추돌 (Public Domain, 42.6s)",
+    "video_path": "data/eval_videos/10_roadside_van_rearend.webm",
+    "split": "holdout",
+    "review_status": "draft",
+    "review_note": "주간 시내 도로 CCTV 5.5초경 흰색 승합차가 도로변 정차 차량을 후미 추돌. 보행자가 지나가지만 사고 당사자는 차대차",
+    "ground_truth": {
+      "time_of_day": "day",
+      "weather_road": "clear",
+      "road_category": "urban",
+      "party_relation": "car_to_car",
+      "accident_location": "straight_general",
+      "ego_maneuver": "straight",
+      "violation_category": "rear_end_safe_distance"
+    }
+  },
+  {
+    "name": "11_고속도로_차로분리대_고속충돌 (Public Domain, 21.4s)",
+    "video_path": "data/eval_videos/11_highway_lane_divider_crash.webm",
+    "split": "holdout",
+    "review_status": "draft",
+    "review_note": "주간 고속도로 분기점 4.2초경 흰색 승용차가 급차로변경 중 분리대 충돌(8.5초 정차). 당사자(차대차 vs 단독) 확인 권장",
+    "ground_truth": {
+      "time_of_day": "day",
+      "weather_road": "clear",
+      "road_category": "highway_rural",
+      "party_relation": ["car_to_car", "single_other"],
+      "accident_location": "straight_general",
+      "ego_maneuver": ["lane_change", "straight"],
+      "violation_category": "lane_change_cutin"
+    }
+  },
+  {
+    "name": "12_고속도로_타이어이탈_차량전복 (Public Domain, 29.0s)",
+    "video_path": "data/eval_videos/12_teslacam_airborne_crash.webm",
+    "split": "holdout",
+    "review_status": "draft",
+    "review_note": "흐린 주간 고속도로 17.3초경 차량 공중 전복 및 파편·타이어 이탈. 사고유형(lane_change_cutin vs rear_end) 확인 권장",
+    "ground_truth": {
+      "time_of_day": "day",
+      "weather_road": "clear",
+      "road_category": "highway_rural",
+      "party_relation": "car_to_car",
+      "accident_location": "straight_general",
+      "ego_maneuver": ["lane_change", "straight"],
+      "violation_category": ["lane_change_cutin", "rear_end_safe_distance"]
+    }
+  },
+  {
+    "name": "13_야간_시내도로_보행자_뺑소니충격 (Public Domain, 7.7s)",
+    "video_path": "data/eval_videos/13_pedestrian_hit_and_run_night.webm",
+    "split": "holdout",
+    "review_status": "draft",
+    "review_note": "야간 가로등 흑백 CCTV 1.5~2.9초경 도로 위 보행자를 SUV가 직접 충격 후 도주. 보행자 충격 장면 직접 포착",
+    "ground_truth": {
+      "time_of_day": "night_lit",
+      "weather_road": "clear",
+      "road_category": "urban",
+      "party_relation": "car_to_person",
+      "accident_location": "straight_general",
+      "ego_maneuver": "straight",
+      "violation_category": "pedestrian_conflict"
+    }
+  },
+  {
+    "name": "14_야간_시내2차로_중앙선침범_급회피충돌 (Public Domain, 11.3s)",
+    "video_path": "data/eval_videos/14_night_centerline_swerve_crash.webm",
+    "split": "holdout",
+    "review_status": "draft",
+    "review_note": "야간 가로등 시내 2차로 2.2초경 과속 차량이 황색 중앙선을 넘어 급회피/충돌. 화면 하단 Nest 재생 UI 오버레이 포함",
+    "ground_truth": {
+      "time_of_day": "night_lit",
+      "weather_road": "clear",
+      "road_category": "urban",
+      "party_relation": "car_to_car",
+      "accident_location": "straight_general",
+      "ego_maneuver": "lane_change",
+      "violation_category": ["centerline_violation", "lane_change_cutin"]
+    }
+  },
+  {
+    "name": "15_황혼_간선대로_4중추돌_현장 (CC BY-SA 3.0, 14.3s)",
+    "video_path": "data/eval_videos/15_dusk_boulevard_pileup.webm",
+    "split": "holdout",
+    "review_status": "draft",
+    "review_note": "해질녘(dusk_dawn) 간선대로 4중 추돌 사고 현장(5.7~11.3초 파손 차량·소방차). 도로종류(urban vs highway_rural) 확인 권장",
+    "ground_truth": {
+      "time_of_day": "dusk_dawn",
+      "weather_road": "clear",
+      "road_category": ["urban", "highway_rural"],
+      "party_relation": "car_to_car",
+      "accident_location": "straight_general",
+      "ego_maneuver": "straight",
+      "violation_category": "rear_end_safe_distance"
+    }
+  },
+  {
+    "name": "16_주간_교차로_이륜차_승합차_충돌 (Public Domain, 37.8s)",
+    "video_path": "data/eval_videos/16_motorcycle_van_collision.webm",
+    "split": "holdout",
+    "review_status": "draft",
+    "review_note": "주간 시내 신호교차로·횡단보도 앞 1.5~3.0초경 좌측 이륜차가 은색 승합차 측면을 충격·전도. 위반유형 확인 권장",
+    "ground_truth": {
+      "time_of_day": "day",
+      "weather_road": "clear",
+      "road_category": "urban",
+      "party_relation": "car_to_two_wheeler",
+      "accident_location": ["intersection_signal", "crosswalk"],
+      "ego_maneuver": ["straight", "lane_change"],
+      "violation_category": ["lane_change_cutin", "signal_violation"]
+    }
+  },
+  {
+    "name": "17_안개_고속도로_정상주행 (CC BY-SA 4.0, 5.0s)",
+    "video_path": "data/eval_videos/17_motorway_fog_normal.mpg",
+    "split": "holdout",
+    "review_status": "draft",
+    "review_note": "짙은 안개(fog) 속 고속도로 정상 통행(352x288 저해상도 5초 클립). fog 날씨 검증용",
+    "ground_truth": {
+      "time_of_day": "day",
+      "weather_road": "fog",
+      "road_category": "highway_rural",
+      "party_relation": "car_to_car",
+      "accident_location": "straight_general",
+      "ego_maneuver": "straight",
+      "violation_category": "normal_driving"
+    }
+  },
+  {
+    "name": "18_주간_시내_점멸횡단보도_정상정지 (CC BY-SA 4.0, 13.1s)",
+    "video_path": "data/eval_videos/18_crosswalk_flashing_normal.webm",
+    "split": "holdout",
+    "review_status": "draft",
+    "review_note": "주간 시내 점멸 보행자 횡단보도(PXO) 앞에서 흰색 SUV가 정지해 보행자 횡단을 대기하는 정상 주행",
+    "ground_truth": {
+      "time_of_day": "day",
+      "weather_road": "clear",
+      "road_category": "urban",
+      "party_relation": ["car_to_person", "car_to_car"],
+      "accident_location": "crosswalk",
+      "ego_maneuver": ["straight", "stop_reverse"],
+      "violation_category": "normal_driving"
+    }
+  },
+  {
+    "name": "19_시내_신호교차로_정상통행 (CC BY 4.0, 12.8s)",
+    "video_path": "data/eval_videos/19_city_signal_lights_normal.webm",
+    "split": "holdout",
+    "review_status": "draft",
+    "review_note": "시내 신호 교차로(녹→황→적 신호 변화) 차량·보행자 정상 통행. 시간대(day vs dusk_dawn)와 노면(clear vs wet_rain) 확인 권장",
+    "ground_truth": {
+      "time_of_day": ["dusk_dawn", "day"],
+      "weather_road": ["clear", "wet_rain"],
+      "road_category": "urban",
+      "party_relation": ["car_to_car", "car_to_person"],
+      "accident_location": "intersection_signal",
+      "ego_maneuver": "straight",
+      "violation_category": "normal_driving"
+    }
+  },
+  {
+    "name": "20_주간_시내도로_대중교통_정상통행 (CC BY 3.0, 18.7s)",
+    "video_path": "data/eval_videos/20_city_street_traffic_normal.webm",
+    "split": "holdout",
+    "review_status": "draft",
+    "review_note": "주간 시내 버스·보행자·자전거 정상 통행(0초·18.6초 페이드 인/아웃 흑백 프레임 존재)",
+    "ground_truth": {
+      "time_of_day": "day",
+      "weather_road": "clear",
+      "road_category": "urban",
+      "party_relation": ["car_to_car", "car_to_person", "car_to_two_wheeler"],
+      "accident_location": "straight_general",
+      "ego_maneuver": "straight",
+      "violation_category": "normal_driving"
+    }
+  }
+]

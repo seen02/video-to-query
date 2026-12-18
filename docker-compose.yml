@@ -1,0 +1,82 @@
+# 개인 PC 실행용: PostgreSQL + 웹 서버(FastAPI)
+#   cp .env.example .env   # 값 수정 후
+#   docker compose up -d --build   ->  http://127.0.0.1:8000
+#
+# VLM(1단계 영상 설명)은 둘 중 하나를 사용합니다.
+#   (A) 클라우드 API : 웹 화면 'API' 탭 + .env의 GEMINI_API_KEY (또는 화면에 직접 입력)
+#   (B) 로컬 AI      : 내 PC에 Ollama를 설치하고 모델을 받아 둠 (웹 컨테이너가 host.docker.internal로 접속)
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: v2q-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-admin}
+      POSTGRES_DB: ${POSTGRES_DB:-video_query_db}
+    # CLI(main.py, benchmark.py)도 같은 DB를 쓰도록 내 PC(127.0.0.1)에만 개방
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-admin} -d ${POSTGRES_DB:-video_query_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  web:
+    build: .
+    image: video-to-query-web
+    container_name: v2q-web
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # 컨테이너 안에서는 localhost가 아니라 서비스 이름/호스트 PC 주소로 접속
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-admin}:${POSTGRES_PASSWORD:-admin}@postgres:5432/${POSTGRES_DB:-video_query_db}
+      OLLAMA_BASE_URL: ${DOCKER_OLLAMA_BASE_URL:-http://host.docker.internal:11434/v1}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8000}:8000"
+    volumes:
+      - web_uploads:/app/data/web_uploads
+      - web_runs:/app/outputs/web_runs
+      - hf_cache:/home/app/.cache/huggingface
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # (선택) Ollama를 PC에 직접 설치하지 않고 컨테이너로 띄우는 경우 (NVIDIA GPU + Container Toolkit 필요)
+  #   docker compose --profile ollama-docker up -d
+  #   .env 에 DOCKER_OLLAMA_BASE_URL=http://ollama:11434/v1 추가
+  ollama:
+    profiles: ["ollama-docker"]
+    image: ollama/ollama:latest
+    container_name: v2q-ollama
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${OLLAMA_PORT:-11434}:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    environment:
+      - OLLAMA_KEEP_ALIVE=5m
+      - OLLAMA_NUM_PARALLEL=1
+      - OLLAMA_CONTEXT_LENGTH=${OLLAMA_CONTEXT_LENGTH:-4096}
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+volumes:
+  postgres_data:
+  ollama_data:
+  web_uploads:
+  web_runs:
+  hf_cache:

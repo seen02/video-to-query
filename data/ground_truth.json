@@ -1,0 +1,67 @@
+[
+  {
+    "name": "01_눈길_고속도로_추돌사고 (Public Domain, 17.6s)",
+    "video_path": "data/eval_videos/01_highway_crash.webm",
+    "ground_truth": {
+      "time_of_day": "day",
+      "weather_road": "snow_ice",
+      "road_category": "highway_rural",
+      "party_relation": "car_to_car",
+      "accident_location": "straight_general",
+      "ego_maneuver": ["straight", "lane_change"],
+      "violation_category": ["rear_end_safe_distance", "lane_change_cutin"]
+    }
+  },
+  {
+    "name": "02_빗길_국도_사고현장_중앙선우회 (Public Domain, 30.2s)",
+    "video_path": "data/eval_videos/02_opposite_lane_accident.webm",
+    "ground_truth": {
+      "time_of_day": "day",
+      "weather_road": "wet_rain",
+      "road_category": "highway_rural",
+      "party_relation": "car_to_car",
+      "accident_location": "straight_general",
+      "ego_maneuver": ["lane_change", "straight"],
+      "violation_category": ["centerline_violation", "rear_end_safe_distance"]
+    }
+  },
+  {
+    "name": "03_야간_횡단보도_정상주행 (CC BY-SA 4.0, 5.6s)",
+    "video_path": "data/eval_videos/03_intersection_pedestrian.webm",
+    "ground_truth": {
+      "time_of_day": "night_lit",
+      "weather_road": "clear",
+      "road_category": ["other", "urban"],
+      "party_relation": "car_to_car",
+      "accident_location": "crosswalk",
+      "ego_maneuver": "straight",
+      "violation_category": "normal_driving"
+    }
+  },
+  {
+    "name": "07_주간_시내교차로_횡단보도_정상통행 (CC BY-SA 4.0, 31.3s)",
+    "video_path": "data/eval_videos/07_city_intersection_day.webm",
+    "ground_truth": {
+      "time_of_day": "day",
+      "weather_road": ["wet_rain", "snow_ice"],
+      "road_category": "urban",
+      "party_relation": ["car_to_car", "car_to_person"],
+      "accident_location": ["crosswalk", "intersection_signal"],
+      "ego_maneuver": "straight",
+      "violation_category": "normal_driving"
+    }
+  },
+  {
+    "name": "08_야간_무등_빗길_고속도로_정상주행 (CC BY 3.0, 22.1s)",
+    "video_path": "data/eval_videos/08_highway_normal_driving.webm",
+    "ground_truth": {
+      "time_of_day": ["night_dark", "night_lit"],
+      "weather_road": "wet_rain",
+      "road_category": "highway_rural",
+      "party_relation": "car_to_car",
+      "accident_location": "straight_general",
+      "ego_maneuver": "straight",
+      "violation_category": "normal_driving"
+    }
+  }
+]

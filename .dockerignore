@@ -1,0 +1,18 @@
+# 이미지에 넣지 않는 파일 (비밀값·가상환경·결과물·문서)
+.env
+.env.*
+!.env.example
+.git
+.venv
+**/__pycache__
+**/*.py[cod]
+.pytest_cache
+*.db
+outputs
+docs
+tests
+scripts
+data/web_uploads
+data/archive
+*.xlsx
+~$*

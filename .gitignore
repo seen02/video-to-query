@@ -1,0 +1,17 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# 비밀값 (API 키 등)
+.env
+
+# 로컬 DB·실행 결과
+*.db
+outputs/
+data/web_uploads/
+data/archive/
+
+# Office 임시 파일
+~$*

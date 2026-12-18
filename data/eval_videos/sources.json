@@ -1,0 +1,155 @@
+[
+  {
+    "file": "data/eval_videos/01_highway_crash.webm",
+    "split": "dev",
+    "size_mb": 9.73,
+    "license": "Public domain",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a7/400_SB_Crash.webm",
+    "duration_sec": 17.6,
+    "preview": "data/eval_previews/01_highway_crash_preview.jpg"
+  },
+  {
+    "file": "data/eval_videos/02_opposite_lane_accident.webm",
+    "split": "dev",
+    "size_mb": 11.11,
+    "license": "Public domain",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Connect_to_the_opposite_lane_and_bypass_the_traffic_accident_section.webm",
+    "duration_sec": 30.2,
+    "preview": "data/eval_previews/02_opposite_lane_accident_preview.jpg"
+  },
+  {
+    "file": "data/eval_videos/03_intersection_pedestrian.webm",
+    "split": "dev",
+    "size_mb": 7.75,
+    "license": "CC BY-SA 4.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Crosswalk_at_San_Jos%C3%A9_International_Airport_Consolidated_Rental_Car_Facility_exit.webm",
+    "duration_sec": 5.63,
+    "preview": "data/eval_previews/03_intersection_pedestrian_preview.jpg"
+  },
+  {
+    "file": "data/eval_videos/07_city_intersection_day.webm",
+    "split": "dev",
+    "size_mb": 9.88,
+    "license": "CC BY-SA 4.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Kruci%C4%9Do_de_stratoj_Respubliko_kaj_Or%C4%9Donikidze_%28Tjumeno%29.webm",
+    "duration_sec": 31.33,
+    "preview": "data/eval_previews/07_city_intersection_day_preview.jpg"
+  },
+  {
+    "file": "data/eval_videos/08_highway_normal_driving.webm",
+    "split": "dev",
+    "size_mb": 9.8,
+    "license": "CC BY 3.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/68/Avtocesta.webm",
+    "duration_sec": 22.13,
+    "preview": "data/eval_previews/08_highway_normal_driving_preview.jpg"
+  },
+  {
+    "file": "data/eval_videos/09_highway_multi_rearend.webm",
+    "split": "holdout",
+    "size_mb": 14.92,
+    "license": "Public domain",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Multiple_cars_rear-end_collision_on_highway.webm",
+    "duration_sec": 30.07,
+    "preview": "data/eval_previews/09_highway_multi_rearend_preview.jpg"
+  },
+  {
+    "file": "data/eval_videos/10_roadside_van_rearend.webm",
+    "split": "holdout",
+    "size_mb": 15.41,
+    "license": "Public domain",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/36/Jilin_Tonghua_car_rear-end_collision_accident%2C_2025-03-11.webm",
+    "duration_sec": 42.58,
+    "preview": "data/eval_previews/10_roadside_van_rearend_preview.jpg"
+  },
+  {
+    "file": "data/eval_videos/11_highway_lane_divider_crash.webm",
+    "split": "holdout",
+    "size_mb": 8.49,
+    "license": "Public domain",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/White_cars_hit_the_lane_divider_at_high_speed_on_the_highway.webm",
+    "duration_sec": 21.4,
+    "preview": "data/eval_previews/11_highway_lane_divider_crash_preview.jpg"
+  },
+  {
+    "file": "data/eval_videos/12_teslacam_airborne_crash.webm",
+    "split": "holdout",
+    "size_mb": 4.38,
+    "license": "Public domain",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/5f/INSANE_Car_Crash_caught_on_TeslaCam-_Kia_Soul_flying_through_air%21.webm",
+    "duration_sec": 29.03,
+    "preview": "data/eval_previews/12_teslacam_airborne_crash_preview.jpg"
+  },
+  {
+    "file": "data/eval_videos/13_pedestrian_hit_and_run_night.webm",
+    "split": "holdout",
+    "size_mb": 3.44,
+    "license": "Public domain",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/46/Fatal_Hit_and_Run_Traffic_Collision_NR24134dm.webm",
+    "duration_sec": 7.67,
+    "preview": "data/eval_previews/13_pedestrian_hit_and_run_night_preview.jpg"
+  },
+  {
+    "file": "data/eval_videos/14_night_centerline_swerve_crash.webm",
+    "split": "holdout",
+    "size_mb": 1.22,
+    "license": "Public domain",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Non-Contact_Hit_and_Run_Leaves_One_Severely_Injured.webm",
+    "duration_sec": 11.25,
+    "preview": "data/eval_previews/14_night_centerline_swerve_crash_preview.jpg"
+  },
+  {
+    "file": "data/eval_videos/15_dusk_boulevard_pileup.webm",
+    "split": "holdout",
+    "size_mb": 0.58,
+    "license": "CC BY-SA 3.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Las_Vegas_Boulevard_4_Car_Accident_No.2.webm",
+    "duration_sec": 14.3,
+    "preview": "data/eval_previews/15_dusk_boulevard_pileup_preview.jpg"
+  },
+  {
+    "file": "data/eval_videos/16_motorcycle_van_collision.webm",
+    "split": "holdout",
+    "size_mb": 17.08,
+    "license": "Public domain",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Speeding_electric_motorcycle_crashes_into_silver-gray_van.webm",
+    "duration_sec": 37.8,
+    "preview": "data/eval_previews/16_motorcycle_van_collision_preview.jpg"
+  },
+  {
+    "file": "data/eval_videos/17_motorway_fog_normal.mpg",
+    "split": "holdout",
+    "size_mb": 0.84,
+    "license": "CC BY-SA 4.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Transmission_Gully_Motorway_driving_in_fog_132042.mpg",
+    "duration_sec": 5.0,
+    "preview": "data/eval_previews/17_motorway_fog_normal_preview.jpg"
+  },
+  {
+    "file": "data/eval_videos/18_crosswalk_flashing_normal.webm",
+    "split": "holdout",
+    "size_mb": 5.49,
+    "license": "CC BY-SA 4.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Roncesvalles_Ave_crossing_at_Galley_Ave%2C_PXO_Type_A_lights_flashing%2C_July_2026.webm",
+    "duration_sec": 13.07,
+    "preview": "data/eval_previews/18_crosswalk_flashing_normal_preview.jpg"
+  },
+  {
+    "file": "data/eval_videos/19_city_signal_lights_normal.webm",
+    "split": "holdout",
+    "size_mb": 3.27,
+    "license": "CC BY 4.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Tirana_traffic_lights.webm",
+    "duration_sec": 12.84,
+    "preview": "data/eval_previews/19_city_signal_lights_normal_preview.jpg"
+  },
+  {
+    "file": "data/eval_videos/20_city_street_traffic_normal.webm",
+    "split": "holdout",
+    "size_mb": 10.29,
+    "license": "CC BY 3.0",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Traffic_on_Slovenska_street_2.webm",
+    "duration_sec": 18.72,
+    "preview": "data/eval_previews/20_city_street_traffic_normal_preview.jpg"
+  }
+]
